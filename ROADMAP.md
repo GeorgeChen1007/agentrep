@@ -16,16 +16,18 @@
 - [x] Frontend build - SUCCESS (2026-03-14)
 - [ ] Deploy frontend
 
-## 今日进度 (2026-03-16)
-- ✅ Smart contract verified on BaseScan Sepolia
-- ✅ Frontend build: SUCCESS
-- ⏳ Frontend deployment: BLOCKED (need Vercel/Cloudflare auth)
-- ⏳ Wallet connection & contract integration: Ready for testing
+## 今日进度 (2026-03-17)
+- ✅ Smart contract deployed & verified on BaseScan Sepolia
+- ✅ All tests passing (8/8)
+- ✅ Frontend build: SUCCESS (2026-03-17)
+- ⚠️ Frontend deployment: Vercel token expired - needs re-auth
+- ✅ Contract address configured in frontend: 0xbe188dDBc34271B20c5aEBba1E735068D9abCB64
 
 ## Day 4-5 (Mar 16-17): Integration
 - [x] Frontend build verified
-- [ ] Connect frontend to contract (needs deployment URL)
-- [ ] API routes for contract reads/writes
+- [x] API route for contract reads (pages/api/agents.js)
+- [x] Wallet connection ready (WalletButton.js component)
+- [ ] Connect frontend to contract (needs live deployment)
 - [ ] Demo flow testing
 
 ## Day 6-7 (Mar 18-19): Polish
