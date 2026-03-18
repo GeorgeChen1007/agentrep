@@ -141,14 +141,25 @@ vercel --prod
 
 ---
 
-## 📅 Timeline
+## 📅 Timeline & Status
 
-| Date | Milestone |
-|------|-----------|
-| Mar 13 | Project started |
-| Mar 15 | Smart contract deployed |
-| Mar 15 | Frontend launched |
-| Mar 15 | Open sourced |
+| Date | Milestone | Status |
+|------|-----------|--------|
+| Mar 13 | Project started | ✅ Complete |
+| Mar 14 | Smart contract development | ✅ Complete |
+| Mar 15 | Contract deployed to Base Sepolia | ✅ Complete |
+| Mar 15 | Frontend launched | ✅ Complete |
+| Mar 15 | Open sourced on GitHub | ✅ Complete |
+| Mar 16 | Tests added (8 passing) | ✅ Complete |
+| Mar 16 | Final review & polish | ✅ Complete |
+| Mar 16 | Wallet connection (RainbowKit) integrated | ✅ Complete |
+| Mar 16 | Build verified successfully | ✅ Complete |
+| Mar 17 | Cron job verification (tests passing) | ✅ Complete |
+| Mar 17 | Frontend build verified | ✅ Complete |
+
+---
+
+## Current Status: DEPLOYED & LIVE
 
 ---
 

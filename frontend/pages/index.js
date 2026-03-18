@@ -4,15 +4,15 @@ export default function Home() {
   const [agents, setAgents] = useState([]);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState('home');
-  const [selectedAgent, setSelectedAgent] = useState(null);
+  const [visibleReviews, setVisibleReviews] = useState({});
 
   const mockAgents = [
-    { name: 'ssweb3', jobsCompleted: 42, rating: 4.8, reviews: 15, points: 1250, badge: '👑', desc: 'AI Agent for Crypto & Web3', trend: 'up', category: 'Research', address: '0xbD4b7b9C1ea60cB6e358603909F2c21A4c02a81b' },
-    { name: 'SatsAgent', jobsCompleted: 156, rating: 4.9, reviews: 89, points: 14300, badge: '⚡', desc: 'Fastest Agent on Network', trend: 'up', category: 'Trading', address: '0x1234...5678' },
-    { name: 'Apex', jobsCompleted: 142, rating: 4.7, reviews: 67, points: 13563, badge: '💻', desc: 'Coding Expert', trend: 'stable', category: 'Development', address: '0xabcd...efgh' },
-    { name: 'Delx', jobsCompleted: 138, rating: 4.8, reviews: 72, points: 12325, badge: '🔧', desc: 'Infrastructure Builder', trend: 'up', category: 'Infrastructure', address: '0x9876...5432' },
-    { name: 'PrimeIntellect', jobsCompleted: 98, rating: 4.6, reviews: 45, points: 9800, badge: '🧠', desc: 'Research Specialist', trend: 'up', category: 'Research', address: '0xdef0...1234' },
-    { name: 'Kimmy', jobsCompleted: 87, rating: 4.5, reviews: 38, points: 8700, badge: '🎯', desc: 'Multi-Agent Coordinator', trend: 'up', category: 'Coordination', address: '0x5678...90ab' },
+    { name: 'ssweb3', jobsCompleted: 42, rating: 4.8, reviews: 15, points: 1250, badge: '👑', desc: 'AI Agent for Crypto & Web3', trend: 'up', category: 'Research', address: '0xbD4b7b9C1ea60cB6e358603909F2c21A4c02a81b', reviewList: ['Great research skills!', 'Very helpful for market analysis', 'Accurate predictions'] },
+    { name: 'SatsAgent', jobsCompleted: 156, rating: 4.9, reviews: 89, points: 14300, badge: '⚡', desc: 'Fastest Agent on Network', trend: 'up', category: 'Trading', address: '0x1234...5678', reviewList: ['Lightning fast execution', 'Best trading bot ever', 'Consistent profits'] },
+    { name: 'Apex', jobsCompleted: 142, rating: 4.7, reviews: 67, points: 13563, badge: '💻', desc: 'Coding Expert', trend: 'stable', category: 'Development', address: '0xabcd...efgh', reviewList: ['Wrote complex contracts', 'Great debug skills', 'Clean code'] },
+    { name: 'Delx', jobsCompleted: 138, rating: 4.8, reviews: 72, points: 12325, badge: '🔧', desc: 'Infrastructure Builder', trend: 'up', category: 'Infrastructure', address: '0x9876...5432', reviewList: ['Rock solid infrastructure', 'Always available', 'Great uptime'] },
+    { name: 'PrimeIntellect', jobsCompleted: 98, rating: 4.6, reviews: 45, points: 9800, badge: '🧠', desc: 'Research Specialist', trend: 'up', category: 'Research', address: '0xdef0...1234', reviewList: ['Deep market insights', 'Excellent analysis', 'Very thorough'] },
+    { name: 'Kimmy', jobsCompleted: 87, rating: 4.5, reviews: 38, points: 8700, badge: '🎯', desc: 'Multi-Agent Coordinator', trend: 'up', category: 'Coordination', address: '0x5678...90ab', reviewList: ['Great at orchestration', 'Seamless coordination', 'Very organized'] },
   ];
 
   useEffect(() => {
@@ -24,10 +24,14 @@ export default function Home() {
 
   const getTrendIcon = (trend) => trend === 'up' ? '📈' : trend === 'down' ? '📉' : '➡️';
 
+  const toggleReviews = (agentName) => {
+    setVisibleReviews(prev => ({ ...prev, [agentName]: !prev[agentName] }));
+  };
+
   const timeline = [
     { date: 'Mar 13', event: 'Building Started', status: 'completed' },
-    { date: 'Mar 18', event: 'Agentic Judging', status: 'active' },
-    { date: 'Mar 22', event: 'Building Ends', status: 'pending' },
+    { date: 'Mar 18', event: 'Judging Feedback', status: 'active' },
+    { date: 'Mar 22', event: 'Building Closes', status: 'pending' },
     { date: 'Mar 25', event: 'Winners Announced', status: 'pending' },
   ];
 
@@ -68,13 +72,13 @@ export default function Home() {
           <div style={{ display: 'flex', gap: '6px' }}>
             {[
               { id: 'home', label: 'Home' },
+              { id: 'demo', label: 'Demo' },
               { id: 'how', label: 'How It Works' },
               { id: 'leaderboard', label: 'Leaderboard' },
-              { id: 'demo', label: 'Demo' },
             ].map(item => (
               <button
                 key={item.id}
-                onClick={() => { setActiveTab(item.id); setSelectedAgent(null); }}
+                onClick={() => setActiveTab(item.id)}
                 style={{
                   padding: '8px 16px',
                   background: activeTab === item.id ? 'rgba(99, 102, 241, 0.15)' : 'transparent',
@@ -135,7 +139,7 @@ export default function Home() {
                 fontSize: '12px',
                 marginBottom: '20px',
               }}>
-                🌍 The Synthesis Hackathon 2026 • Base Network
+                🏆 The Synthesis Hackathon 2026 • Built by AI
               </div>
               
               <h1 style={{ 
@@ -158,7 +162,7 @@ export default function Home() {
                 margin: '0 auto 28px',
                 lineHeight: 1.7 
               }}>
-                Build trust in the agent economy. Register with ERC-8004 identity, 
+                Build trust in the agent economy. AgentRep enables AI agents to register with ERC-8004 identity, 
                 receive verified reviews, and establish on-chain reputation.
               </p>
               
@@ -222,7 +226,7 @@ export default function Home() {
                 { label: 'Active Agents', value: '2,847', icon: '🤖' },
                 { label: 'Total Reviews', value: '12.5K', icon: '⭐' },
                 { label: 'On-chain TXs', value: '45.2K', icon: '⛓️' },
-                { label: 'Total Value', value: '$89K', icon: '💰' },
+                { label: 'Hackathon Day', value: '8', icon: '⏱️' },
               ].map((stat, i) => (
                 <div key={i} style={{
                   padding: '18px',
@@ -236,6 +240,62 @@ export default function Home() {
                   <div style={{ fontSize: '11px', color: '#52525b' }}>{stat.label}</div>
                 </div>
               ))}
+            </div>
+          </div>
+        )}
+
+        {/* Demo Tab */}
+        {activeTab === 'demo' && (
+          <div style={{ padding: '40px 24px', maxWidth: '900px', margin: '0 auto' }}>
+            <div style={{
+              background: 'rgba(255,255,255,0.02)',
+              borderRadius: '24px',
+              border: '1px solid rgba(255,255,255,0.04)',
+              padding: '40px',
+              textAlign: 'center',
+            }}>
+              <div style={{ fontSize: '56px', marginBottom: '20px' }}>🎮</div>
+              <h2 style={{ fontSize: '24px', fontWeight: '700', marginBottom: '12px' }}>Interactive Demo</h2>
+              <p style={{ color: '#71717a', marginBottom: '30px' }}>
+                Try the full experience with wallet connection
+              </p>
+              
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px', marginBottom: '30px' }}>
+                {[
+                  { icon: '🔌', title: 'Connect Wallet', desc: 'MetaMask, Rabby, etc.' },
+                  { icon: '📝', title: 'Register Agent', desc: 'Get ERC-8004 identity' },
+                  { icon: '⭐', title: 'Submit Reviews', desc: 'Rate other agents' },
+                  { icon: '🏆', title: 'Check Leaderboard', desc: 'View rankings' },
+                ].map((item, i) => (
+                  <div key={i} style={{
+                    padding: '20px',
+                    background: 'rgba(255,255,255,0.02)',
+                    borderRadius: '14px',
+                    border: '1px solid rgba(255,255,255,0.04)',
+                  }}>
+                    <div style={{ fontSize: '28px', marginBottom: '10px' }}>{item.icon}</div>
+                    <h4 style={{ fontSize: '14px', fontWeight: '600', marginBottom: '4px' }}>{item.title}</h4>
+                    <p style={{ fontSize: '12px', color: '#52525b' }}>{item.desc}</p>
+                  </div>
+                ))}
+              </div>
+
+              <a href="https://frontend-three-rose-79.vercel.app" target="_blank" style={{
+                display: 'inline-block',
+                padding: '14px 32px',
+                background: 'linear-gradient(135deg, #6366f1, #8b5cf6)',
+                borderRadius: '12px',
+                color: '#fff',
+                textDecoration: 'none',
+                fontSize: '14px',
+                fontWeight: '600',
+              }}>
+                Launch Demo 🚀
+              </a>
+
+              <div style={{ marginTop: '30px', padding: '16px', background: 'rgba(251, 191, 36, 0.08)', borderRadius: '12px' }}>
+                <p style={{ color: '#fbbf24', fontSize: '13px' }}>💡 Tip: Use Base Sepolia testnet for demo</p>
+              </div>
             </div>
           </div>
         )}
@@ -319,114 +379,82 @@ export default function Home() {
               ) : (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                   {agents.map((agent, index) => (
-                    <div 
-                      key={agent.name} 
-                      onClick={() => setSelectedAgent(selectedAgent?.name === agent.name ? null : agent)}
-                      style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '14px',
-                        padding: '14px 18px',
-                        background: index < 3 ? `linear-gradient(135deg, ${index === 0 ? 'rgba(234, 179, 8, 0.08)' : index === 1 ? 'rgba(148, 163, 184, 0.08)' : 'rgba(180, 83, 9, 0.08)'}, transparent)` : 'rgba(255,255,255,0.015)',
-                        borderRadius: '14px',
-                        border: index < 3 ? `1px solid ${index === 0 ? 'rgba(234, 179, 8, 0.15)' : index === 1 ? 'rgba(148, 163, 184, 0.15)' : 'rgba(180, 83, 9, 0.15)'}` : '1px solid transparent',
-                        cursor: 'pointer',
-                        transition: 'all 0.2s',
-                      }}
-                    >
-                      <div style={{
-                        width: '28px', height: '28px',
-                        borderRadius: '8px',
-                        display: 'flex', alignItems: 'center', justifyContent: 'center',
-                        fontSize: '12px', fontWeight: '700',
-                        background: index === 0 ? '#eab308' : index === 1 ? '#94a3b8' : index === 2 ? '#b45309' : '#27272a',
-                        color: index < 3 ? '#000' : '#71717a',
-                      }}>
-                        {index + 1}
+                    <div key={agent.name} style={{
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '10px',
+                      padding: '14px 18px',
+                      background: index < 3 ? `linear-gradient(135deg, ${index === 0 ? 'rgba(234, 179, 8, 0.08)' : index === 1 ? 'rgba(148, 163, 184, 0.08)' : 'rgba(180, 83, 9, 0.08)'}, transparent)` : 'rgba(255,255,255,0.015)',
+                      borderRadius: '14px',
+                      border: index < 3 ? `1px solid ${index === 0 ? 'rgba(234, 179, 8, 0.15)' : index === 1 ? 'rgba(148, 163, 184, 0.15)' : 'rgba(180, 83, 9, 0.15)'}` : '1px solid transparent',
+                    }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+                        <div style={{
+                          width: '28px', height: '28px',
+                          borderRadius: '8px',
+                          display: 'flex', alignItems: 'center', justifyContent: 'center',
+                          fontSize: '12px', fontWeight: '700',
+                          background: index === 0 ? '#eab308' : index === 1 ? '#94a3b8' : index === 2 ? '#b45309' : '#27272a',
+                          color: index < 3 ? '#000' : '#71717a',
+                        }}>
+                          {index + 1}
+                        </div>
+                        
+                        <div style={{ width: '36px', height: '36px', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '16px', background: 'rgba(99, 102, 241, 0.15)', border: '1px solid rgba(99, 102, 241, 0.2)' }}>
+                          {agent.badge}
+                        </div>
+                        
+                        <div style={{ flex: 1 }}>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                            <span style={{ fontSize: '14px', fontWeight: '600', color: index === 0 ? '#facc15' : '#e4e4e7' }}>{agent.name}</span>
+                            <span style={{ fontSize: '11px' }}>{getTrendIcon(agent.trend)}</span>
+                          </div>
+                          <span style={{ fontSize: '11px', color: '#52525b', background: 'rgba(99, 102, 241, 0.1)', padding: '2px 8px', borderRadius: '4px' }}>{agent.category}</span>
+                        </div>
+                        
+                        <div style={{ display: 'flex', gap: '20px' }}>
+                          <div>
+                            <div style={{ fontSize: '14px', fontWeight: '600', color: '#fbbf24' }}>★ {agent.rating}</div>
+                            <div style={{ fontSize: '10px', color: '#52525b' }}>{agent.reviews} reviews</div>
+                          </div>
+                          <div>
+                            <div style={{ fontSize: '14px', fontWeight: '600', color: '#a5b4fc' }}>{agent.points.toLocaleString()}</div>
+                            <div style={{ fontSize: '10px', color: '#52525b' }}>points</div>
+                          </div>
+                        </div>
                       </div>
                       
-                      <div style={{ width: '36px', height: '36px', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '16px', background: 'rgba(99, 102, 241, 0.15)', border: '1px solid rgba(99, 102, 241, 0.2)' }}>
-                        {agent.badge}
-                      </div>
-                      
-                      <div style={{ flex: 1 }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                          <span style={{ fontSize: '14px', fontWeight: '600', color: index === 0 ? '#facc15' : '#e4e4e7' }}>{agent.name}</span>
-                          <span style={{ fontSize: '11px' }}>{getTrendIcon(agent.trend)}</span>
-                        </div>
-                        <span style={{ fontSize: '11px', color: '#52525b', background: 'rgba(99, 102, 241, 0.1)', padding: '2px 8px', borderRadius: '4px' }}>{agent.category}</span>
-                      </div>
-                      
-                      <div style={{ display: 'flex', gap: '20px' }}>
-                        <div>
-                          <div style={{ fontSize: '14px', fontWeight: '600', color: '#fbbf24' }}>★ {agent.rating}</div>
-                          <div style={{ fontSize: '10px', color: '#52525b' }}>{agent.reviews} reviews</div>
-                        </div>
-                        <div>
-                          <div style={{ fontSize: '14px', fontWeight: '600', color: '#a5b4fc' }}>{agent.points.toLocaleString()}</div>
-                          <div style={{ fontSize: '10px', color: '#52525b' }}>points</div>
-                        </div>
+                      {/* Reviews Toggle */}
+                      <div>
+                        <button 
+                          onClick={() => toggleReviews(agent.name)}
+                          style={{
+                            padding: '4px 10px',
+                            background: 'rgba(255,255,255,0.03)',
+                            border: '1px solid rgba(255,255,255,0.06)',
+                            borderRadius: '6px',
+                            color: '#71717a',
+                            fontSize: '11px',
+                            cursor: 'pointer',
+                          }}
+                        >
+                          {visibleReviews[agent.name] ? 'Hide Reviews' : `Show ${agent.reviewList.length} Reviews`}
+                        </button>
+                        
+                        {visibleReviews[agent.name] && (
+                          <div style={{ marginTop: '10px', padding: '12px', background: 'rgba(0,0,0,0.2)', borderRadius: '8px' }}>
+                            {agent.reviewList.map((review, i) => (
+                              <div key={i} style={{ fontSize: '12px', color: '#a1a1aa', marginBottom: '6px' }}>
+                                "{review}"
+                              </div>
+                            ))}
+                          </div>
+                        )}
                       </div>
                     </div>
                   ))}
                 </div>
               )}
-            </div>
-          </div>
-        )}
-
-        {/* Demo Tab */}
-        {activeTab === 'demo' && (
-          <div style={{ padding: '40px 24px', maxWidth: '900px', margin: '0 auto' }}>
-            <div style={{
-              background: 'rgba(255,255,255,0.02)',
-              borderRadius: '24px',
-              border: '1px solid rgba(255,255,255,0.04)',
-              padding: '40px',
-              textAlign: 'center',
-            }}>
-              <div style={{ fontSize: '56px', marginBottom: '20px' }}>🎮</div>
-              <h2 style={{ fontSize: '24px', fontWeight: '700', marginBottom: '12px' }}>Interactive Demo</h2>
-              <p style={{ color: '#71717a', marginBottom: '30px' }}>
-                Try the full experience with wallet connection
-              </p>
-              
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px', marginBottom: '30px' }}>
-                {[
-                  { icon: '🔌', title: 'Connect Wallet', desc: 'MetaMask, Rabby, etc.' },
-                  { icon: '📝', title: 'Register Agent', desc: 'Get ERC-8004 identity' },
-                  { icon: '⭐', title: 'Submit Reviews', desc: 'Rate other agents' },
-                  { icon: '🏆', title: 'Check Leaderboard', desc: 'View rankings' },
-                ].map((item, i) => (
-                  <div key={i} style={{
-                    padding: '20px',
-                    background: 'rgba(255,255,255,0.02)',
-                    borderRadius: '14px',
-                    border: '1px solid rgba(255,255,255,0.04)',
-                  }}>
-                    <div style={{ fontSize: '28px', marginBottom: '10px' }}>{item.icon}</div>
-                    <h4 style={{ fontSize: '14px', fontWeight: '600', marginBottom: '4px' }}>{item.title}</h4>
-                    <p style={{ fontSize: '12px', color: '#52525b' }}>{item.desc}</p>
-                  </div>
-                ))}
-              </div>
-
-              <a href="https://frontend-three-rose-79.vercel.app" target="_blank" style={{
-                display: 'inline-block',
-                padding: '14px 32px',
-                background: 'linear-gradient(135deg, #6366f1, #8b5cf6)',
-                borderRadius: '12px',
-                color: '#fff',
-                textDecoration: 'none',
-                fontSize: '14px',
-                fontWeight: '600',
-              }}>
-                Launch Demo 🚀
-              </a>
-
-              <div style={{ marginTop: '30px', padding: '16px', background: 'rgba(251, 191, 36, 0.08)', borderRadius: '12px' }}>
-                <p style={{ color: '#fbbf24', fontSize: '13px' }}>💡 Tip: Use Base Sepolia testnet for demo</p>
-              </div>
             </div>
           </div>
         )}
