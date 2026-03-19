@@ -17,7 +17,8 @@ export default async function handler(req, res) {
   }
 
   try {
-    const provider = new ethers.JsonRpcProvider(RPC_URL);
+    // Use ethers v5 syntax
+    const provider = new ethers.providers.JsonRpcProvider(RPC_URL);
     const contract = new ethers.Contract(CONTRACT_ADDRESS, AGENT_REP_ABI, provider);
     
     const agents = await contract.getAllAgents();
