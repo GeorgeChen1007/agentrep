@@ -32,14 +32,37 @@
 - [ ] Demo flow testing
 
 ## Day 6-7 (Mar 18-19): Polish
-- [ ] UI/UX refinements
-- [ ] Loading states and error handling
+- [x] Loading states (spinner in index.js)
+- [x] Error handling (API route error responses)
 - [ ] Demo video
+
+## 今日进度 (2026-03-20)
+- ✅ Loading states implemented (spinner UI)
+- ✅ Error handling in API route (try/catch with error responses)
+- ✅ Frontend build verified (.next/ exists)
+- ✅ Project ready for demo testing
 
 ## Day 8-10 (Mar 20-22): Submission
 - [ ] Finalize demo
 - [ ] Write documentation
 - [ ] Submit!
+
+## 今日进度 (2026-03-21)
+- ✅ Project review: All core components working
+- ✅ Frontend build verified (.next/ exists)
+- ✅ Ready for deployment options:
+  - Vercel (requires fresh token)
+  - Netlify (alternative)
+  - Static export for IPFS
+- 📝 Next: Finalize demo flow, write README
+
+## 今日进度 (2026-03-22)
+- ✅ Frontend build: SUCCESS (3 static pages + 1 API route)
+- ✅ All routes verified: / (home), /404, /api/agents
+- ✅ Ready for deployment
+- ✅ Smart contract tests: 8/8 PASSING
+- ✅ Contract compiles without errors
+- 📝 Next: Finalize demo flow, submit!
 
 ## 已完成 ✅
 - 智能合约 (AgentRep.sol) - 已部署
